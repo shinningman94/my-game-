@@ -45,7 +45,7 @@
     console.log('Thế giới sinh trong', Math.round(performance.now() - t0), 'ms;', game.world.structures.length, 'công trình');
     if (G.WORLD_WARN && G.WORLD_WARN.length) console.warn(G.WORLD_WARN);
     newPlayer();
-    game.hasSave = !!localStorage.getItem(SAVE_KEY);
+    try { game.hasSave = !!localStorage.getItem(SAVE_KEY); } catch (e) { game.hasSave = false; }
     bindInput();
     let last = performance.now();
     function frame(now) {
@@ -171,7 +171,7 @@
       if (k === 'enter' || k === ' ' || k === 'e') {
         if (game.hasSave && load()) { game.mode = 'world'; game.toast('Chào mừng trở lại, thầy pháp!'); }
         else startNew();
-      } else if (k === 'n') { localStorage.removeItem(SAVE_KEY); startNew(); }
+      } else if (k === 'n') { try { localStorage.removeItem(SAVE_KEY); } catch (e) { } startNew(); }
       return;
     }
     if (game.mode === 'dead') return;
